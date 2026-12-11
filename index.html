@@ -14,10 +14,25 @@
         viewport-fit=cover"
     >
 
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="ZenPlay">
-    <meta name="theme-color" content="#08090d">
+    <meta
+        name="apple-mobile-web-app-capable"
+        content="yes"
+    >
+
+    <meta
+        name="apple-mobile-web-app-status-bar-style"
+        content="black-translucent"
+    >
+
+    <meta
+        name="apple-mobile-web-app-title"
+        content="ZenPlay"
+    >
+
+    <meta
+        name="theme-color"
+        content="#08090d"
+    >
 
     <title>ZenPlay</title>
 
@@ -30,26 +45,34 @@
         html {
             margin: 0;
             padding: 0;
+
             width: 100%;
             height: 100%;
+
             background: #08090d;
+
             overflow-x: hidden;
         }
 
         body {
             margin: 0;
             padding: 40px 20px;
+
             width: 100%;
             min-height: 100%;
+
             font-family: Arial, sans-serif;
+
             background: #08090d;
             color: white;
+
             overflow-x: hidden;
         }
 
         .container {
             width: 100%;
             max-width: 900px;
+
             margin: auto;
         }
 
@@ -66,19 +89,35 @@
 
         .games {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+
+            grid-template-columns:
+                repeat(
+                    auto-fit,
+                    minmax(240px, 1fr)
+                );
+
             gap: 20px;
         }
 
         .game {
             padding: 25px;
+
             border-radius: 18px;
+
             background: #11131a;
+
             border: 1px solid #242733;
+
             color: white;
+
             cursor: pointer;
-            transition: transform 0.2s, border-color 0.2s;
+
+            transition:
+                transform 0.2s,
+                border-color 0.2s;
+
             -webkit-tap-highlight-color: transparent;
+
             touch-action: manipulation;
         }
 
@@ -97,7 +136,9 @@
 
         .game p {
             margin: 0 0 15px;
+
             color: #9da3b4;
+
             line-height: 1.5;
         }
 
@@ -107,51 +148,69 @@
         }
 
         /*
+         * ========================================================
          * FOOTER
+         * ========================================================
          */
 
         .site-footer {
             width: 100%;
             max-width: 900px;
+
             margin: 60px auto 0;
             padding: 30px 0 10px;
+
             border-top: 1px solid #242733;
+
             text-align: center;
+
             color: #6f7688;
         }
 
         .footer-content {
             display: flex;
+
             flex-direction: row;
+
             justify-content: center;
             align-items: center;
+
             gap: 10px;
+
             font-size: 0.85rem;
+
             line-height: 1.5;
-            flex-wrap: wrap;
         }
 
         .footer-link {
             color: #9da3b4;
+
             text-decoration: none;
         }
 
         .footer-link:hover {
             color: #ffffff;
+
             text-decoration: underline;
         }
 
         /*
+         * ========================================================
          * PLAYING MODE
+         * ========================================================
          */
 
         body.playing {
             padding: 0;
             margin: 0;
+
             width: 100%;
             height: 100%;
+
             overflow: hidden;
+
             background: #000;
+
             overscroll-behavior: none;
         }
 
@@ -161,60 +220,93 @@
         }
 
         /*
+         * ========================================================
          * GAME OVERLAY
+         * ========================================================
          */
 
         #gameOverlay {
             position: fixed;
+
             inset: 0;
+
             width: 100%;
             height: 100%;
             height: 100dvh;
+
             margin: 0;
             padding: 0;
+
             background: #000;
+
             display: none;
+
             overflow: hidden;
+
             z-index: 1000;
+
             touch-action: auto;
+
             overscroll-behavior: none;
         }
 
         /*
+         * ========================================================
          * GAME FRAME
+         * ========================================================
          */
 
         #gameFrame {
             position: absolute;
+
             inset: 0;
+
             width: 100%;
             height: 100%;
+
             margin: 0;
             padding: 0;
+
             border: 0;
+
             display: block;
+
             background: #000;
+
             z-index: 1;
+
             max-width: none;
             max-height: none;
+
             touch-action: auto;
+
             -webkit-overflow-scrolling: touch;
         }
 
         /*
+         * ========================================================
          * LOADING SCREEN
+         * ========================================================
          */
 
         #loadingScreen {
             position: absolute;
+
             inset: 0;
+
             display: none;
+
             align-items: center;
             justify-content: center;
+
             background: #08090d;
+
             color: #9da3b4;
+
             font-size: 14px;
+
             z-index: 5;
+
             pointer-events: none;
         }
 
@@ -223,69 +315,119 @@
         }
 
         /*
+         * ========================================================
          * GAME CONTROLS
+         * ========================================================
          */
 
         #gameControls {
             position: fixed;
+
             inset: 0;
+
             width: 100%;
             height: 100%;
             height: 100dvh;
+
             margin: 0;
             padding: 0;
+
             display: none;
+
             overflow: hidden;
+
             z-index: 2000;
+
             pointer-events: none;
         }
 
         /*
+         * ========================================================
          * EXIT BUTTON
+         * ========================================================
          */
 
         #exitButton {
             position: absolute;
 
-            top: calc(
-                16px + env(safe-area-inset-top)
-            );
+            top:
+                calc(
+                    16px +
+                    env(safe-area-inset-top)
+                );
 
-            right: max(
-                16px,
-                env(safe-area-inset-right)
-            );
+            right:
+                max(
+                    16px,
+                    env(safe-area-inset-right)
+                );
 
-            max-width: calc(
-                100% - 32px - env(safe-area-inset-right)
-            );
+            max-width:
+                calc(
+                    100% -
+                    32px -
+                    env(safe-area-inset-right)
+                );
 
             padding: 10px 16px;
+
             border: none;
+
             border-radius: 10px;
-            background: rgba(20, 20, 25, 0.85);
+
+            background:
+                rgba(
+                    20,
+                    20,
+                    25,
+                    0.85
+                );
+
             color: white;
+
             font-size: 15px;
+
             cursor: pointer;
+
             pointer-events: auto;
+
             touch-action: manipulation;
+
             -webkit-tap-highlight-color: transparent;
+
             z-index: 2001;
 
-            -webkit-backdrop-filter: blur(10px);
-            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter:
+                blur(10px);
+
+            backdrop-filter:
+                blur(10px);
         }
 
         #exitButton:hover {
-            background: rgba(40, 40, 48, 0.95);
+            background:
+                rgba(
+                    40,
+                    40,
+                    48,
+                    0.95
+                );
         }
 
         #exitButton:active {
-            background: rgba(55, 55, 65, 0.95);
+            background:
+                rgba(
+                    55,
+                    55,
+                    65,
+                    0.95
+                );
         }
 
         /*
+         * ========================================================
          * MOBILE
+         * ========================================================
          */
 
         @media (max-width: 600px) {
@@ -305,7 +447,9 @@
         }
 
         /*
+         * ========================================================
          * STANDALONE MODE
+         * ========================================================
          */
 
         @media all and (display-mode: standalone) {
@@ -313,12 +457,14 @@
             html {
                 width: 100%;
                 height: 100%;
+
                 overflow: hidden;
             }
 
             body {
                 width: 100%;
                 min-height: 100%;
+
                 overflow-x: hidden;
             }
 
@@ -338,13 +484,18 @@
 
     <div class="container">
 
-        <h1>ZenPlay</h1>
+        <h1>
+            ZenPlay
+        </h1>
 
         <p class="subtitle">
             Simple, satisfying games.
         </p>
 
-        <div class="games" id="games">
+        <div
+            class="games"
+            id="games"
+        >
             Loading games...
         </div>
 
@@ -358,25 +509,35 @@
                 class="footer-link"
                 href="https://github.com/nova-labs-code"
             >
-                <strong>Nova Labs Code</strong>
+                <strong>
+                    Nova Labs Code
+                </strong>
             </a>
 
-            <span>·</span>
+            <span>
+                ·
+            </span>
 
             <a
                 class="footer-link"
                 href="license.html"
             >
-                <strong>License</strong>
+                <strong>
+                    License
+                </strong>
             </a>
 
-            <span>·</span>
+ <span>
+    ·
+  </span>
 
             <a
                 class="footer-link"
                 href="Download.html"
             >
-                <strong>Download (APK)</strong>
+                <strong>
+                    Download (APK)
+                </strong>
             </a>
 
         </div>
@@ -404,9 +565,10 @@
         <button
             id="exitButton"
             type="button"
-            aria-label="Exit game"
-        >
+            aria-label="Exit game">
+
             Exit
+
         </button>
 
     </div>
@@ -416,144 +578,202 @@
     <script>
 
         /*
+         * ========================================================
          * ELEMENTS
+         * ========================================================
          */
 
         const gamesContainer =
-            document.getElementById("games");
+            document.getElementById(
+                "games"
+            );
 
         const gameOverlay =
-            document.getElementById("gameOverlay");
+            document.getElementById(
+                "gameOverlay"
+            );
 
         const gameControls =
-            document.getElementById("gameControls");
+            document.getElementById(
+                "gameControls"
+            );
 
         const gameFrame =
-            document.getElementById("gameFrame");
+            document.getElementById(
+                "gameFrame"
+            );
 
         const exitButton =
-            document.getElementById("exitButton");
+            document.getElementById(
+                "exitButton"
+            );
 
 
         /*
+         * ========================================================
          * STATE
+         * ========================================================
          */
 
         let gameOpen = false;
+
         let resizeTimer = null;
+
         let rotationTimer = null;
+
         let loadTimer = null;
+
         let homeScrollPosition = 0;
+
         let currentGame = "";
+
         let gameLoadVersion = 0;
 
 
         /*
+         * ========================================================
          * LOAD GAMES
+         * ========================================================
          */
 
         async function loadGames() {
 
             try {
 
-                const response = await fetch(
-                    "games.json",
-                    {
-                        cache: "no-cache"
-                    }
-                );
+                const response =
+                    await fetch(
+                        "games.json",
+                        {
+                            cache: "no-cache"
+                        }
+                    );
 
                 if (!response.ok) {
+
                     throw new Error(
                         "Could not load games.json"
                     );
+
                 }
 
-                const data = await response.json();
+                const data =
+                    await response.json();
 
                 if (
                     !data ||
                     !Array.isArray(data.games)
                 ) {
+
                     throw new Error(
                         "Invalid games.json format"
                     );
+
                 }
 
-                gamesContainer.innerHTML = "";
+                gamesContainer.innerHTML =
+                    "";
 
-                data.games.forEach(game => {
+                data.games.forEach(
+                    game => {
 
-                    const card =
-                        document.createElement("div");
+                        const card =
+                            document.createElement(
+                                "div"
+                            );
 
-                    card.className = "game";
+                        card.className =
+                            "game";
 
-                    card.setAttribute("role", "button");
-                    card.setAttribute("tabindex", "0");
+                        card.setAttribute(
+                            "role",
+                            "button"
+                        );
 
-                    const heading =
-                        document.createElement("h2");
+                        card.setAttribute(
+                            "tabindex",
+                            "0"
+                        );
 
-                    heading.textContent =
-                        game.name || "Untitled game";
+                        const heading =
+                            document.createElement(
+                                "h2"
+                            );
 
-                    const description =
-                        document.createElement("p");
+                        heading.textContent =
+                            game.name || "Untitled game";
 
-                    description.textContent =
-                        game.description || "";
+                        const description =
+                            document.createElement(
+                                "p"
+                            );
 
-                    const info =
-                        document.createElement("div");
+                        description.textContent =
+                            game.description || "";
 
-                    info.className = "game-info";
+                        const info =
+                            document.createElement(
+                                "div"
+                            );
 
-                    info.textContent =
-                        `${game.category || "Game"} · ${game.type || "Interactive"}`;
+                        info.className =
+                            "game-info";
 
-                    card.append(
-                        heading,
-                        description,
-                        info
-                    );
+                        info.textContent =
+                            `${game.category || "Game"} · ${game.type || "Interactive"}`;
 
-                    /*
-                     * CARD INTERACTION
-                     */
+                        card.append(
+                            heading,
+                            description,
+                            info
+                        );
 
-                    card.addEventListener(
-                        "click",
-                        () => {
-                            openGame(game.file);
-                        }
-                    );
 
-                    /*
-                     * KEYBOARD INTERACTION
-                     */
+                        /*
+                         * CARD INTERACTION
+                         */
 
-                    card.addEventListener(
-                        "keydown",
-                        event => {
+                        card.addEventListener(
+                            "click",
+                            () => {
 
-                            if (
-                                event.key === "Enter" ||
-                                event.key === " "
-                            ) {
-
-                                event.preventDefault();
-
-                                openGame(game.file);
+                                openGame(
+                                    game.file
+                                );
 
                             }
+                        );
 
-                        }
-                    );
 
-                    gamesContainer.appendChild(card);
+                        /*
+                         * KEYBOARD INTERACTION
+                         */
 
-                });
+                        card.addEventListener(
+                            "keydown",
+                            event => {
+
+                                if (
+                                    event.key === "Enter" ||
+                                    event.key === " "
+                                ) {
+
+                                    event.preventDefault();
+
+                                    openGame(
+                                        game.file
+                                    );
+
+                                }
+
+                            }
+                        );
+
+                        gamesContainer.appendChild(
+                            card
+                        );
+
+                    }
+                );
 
             } catch (error) {
 
@@ -568,7 +788,9 @@
 
 
         /*
+         * ========================================================
          * GET VIEWPORT SIZE
+         * ========================================================
          */
 
         function getViewportSize() {
@@ -578,17 +800,19 @@
 
             return {
 
-                width: Math.max(
-                    1,
-                    root.clientWidth ||
-                    window.innerWidth
-                ),
+                width:
+                    Math.max(
+                        1,
+                        root.clientWidth ||
+                        window.innerWidth
+                    ),
 
-                height: Math.max(
-                    1,
-                    root.clientHeight ||
-                    window.innerHeight
-                )
+                height:
+                    Math.max(
+                        1,
+                        root.clientHeight ||
+                        window.innerHeight
+                    )
 
             };
 
@@ -596,7 +820,17 @@
 
 
         /*
+         * ========================================================
          * UPDATE GAME VIEWPORT
+         * ========================================================
+         *
+         * IMPORTANT:
+         * CSS controls the fullscreen dimensions.
+         * Do not use visualViewport pixel dimensions
+         * here, as they can cause partial iframe sizing
+         * on iPhone Safari.
+         *
+         * ========================================================
          */
 
         function updateGameViewport() {
@@ -605,38 +839,63 @@
                 return;
             }
 
-            gameOverlay.style.inset = "0";
-            gameOverlay.style.width = "100%";
-            gameOverlay.style.height = "100%";
+            gameOverlay.style.inset =
+                "0";
 
-            gameFrame.style.inset = "0";
-            gameFrame.style.width = "100%";
-            gameFrame.style.height = "100%";
+            gameOverlay.style.width =
+                "100%";
 
-            gameControls.style.inset = "0";
-            gameControls.style.width = "100%";
-            gameControls.style.height = "100%";
+            gameOverlay.style.height =
+                "100%";
+
+
+            gameFrame.style.inset =
+                "0";
+
+            gameFrame.style.width =
+                "100%";
+
+            gameFrame.style.height =
+                "100%";
+
+
+            gameControls.style.inset =
+                "0";
+
+            gameControls.style.width =
+                "100%";
+
+            gameControls.style.height =
+                "100%";
 
         }
 
 
         /*
+         * ========================================================
          * FORCE LAYOUT
+         * ========================================================
          */
 
         function forceLayout() {
 
             void document.documentElement.offsetHeight;
+
             void gameOverlay.offsetHeight;
+
             void gameFrame.offsetHeight;
+
             void gameControls.offsetHeight;
+
             void exitButton.offsetHeight;
 
         }
 
 
         /*
+         * ========================================================
          * ROTATION
+         * ========================================================
          */
 
         function resyncAfterRotation() {
@@ -645,35 +904,49 @@
                 return;
             }
 
-            clearTimeout(rotationTimer);
+            clearTimeout(
+                rotationTimer
+            );
 
-            rotationTimer = setTimeout(() => {
+            rotationTimer =
+                setTimeout(
+                    () => {
 
-                if (!gameOpen) {
-                    return;
-                }
+                        if (!gameOpen) {
+                            return;
+                        }
 
-                requestAnimationFrame(() => {
+                        requestAnimationFrame(
+                            () => {
 
-                    forceLayout();
-                    updateGameViewport();
+                                forceLayout();
 
-                    requestAnimationFrame(() => {
+                                updateGameViewport();
 
-                        forceLayout();
-                        updateGameViewport();
+                                requestAnimationFrame(
+                                    () => {
 
-                    });
+                                        forceLayout();
 
-                });
+                                        updateGameViewport();
 
-            }, 200);
+                                    }
+                                );
+
+                            }
+                        );
+
+                    },
+                    200
+                );
 
         }
 
 
         /*
+         * ========================================================
          * NORMAL RESIZE
+         * ========================================================
          */
 
         function scheduleResize() {
@@ -682,25 +955,37 @@
                 return;
             }
 
-            clearTimeout(resizeTimer);
+            clearTimeout(
+                resizeTimer
+            );
 
-            resizeTimer = setTimeout(() => {
+            resizeTimer =
+                setTimeout(
+                    () => {
 
-                if (!gameOpen) {
-                    return;
-                }
+                        if (!gameOpen) {
+                            return;
+                        }
 
-                requestAnimationFrame(() => {
-                    updateGameViewport();
-                });
+                        requestAnimationFrame(
+                            () => {
 
-            }, 120);
+                                updateGameViewport();
+
+                            }
+                        );
+
+                    },
+                    120
+                );
 
         }
 
 
         /*
+         * ========================================================
          * GAME LOADING
+         * ========================================================
          */
 
         function handleGameLoaded(version) {
@@ -712,11 +997,16 @@
                 return;
             }
 
-            clearTimeout(loadTimer);
+            clearTimeout(
+                loadTimer
+            );
 
-            gameOverlay.classList.remove("loading");
+            gameOverlay.classList.remove(
+                "loading"
+            );
 
-            gameFrame.style.visibility = "visible";
+            gameFrame.style.visibility =
+                "visible";
 
             try {
 
@@ -735,7 +1025,9 @@
 
 
         /*
+         * ========================================================
          * OPEN GAME
+         * ========================================================
          */
 
         function openGame(file) {
@@ -748,10 +1040,16 @@
                 return;
             }
 
+            /*
+             * Save the ZenPlay Home Screen
+             * position before hiding it.
+             */
+
             homeScrollPosition =
                 window.scrollY ||
                 window.pageYOffset ||
                 0;
+
 
             gameOpen = true;
 
@@ -762,8 +1060,9 @@
             const thisLoadVersion =
                 gameLoadVersion;
 
+
             /*
-             * FREEZE HOME SCREEN
+             * Freeze the Home Screen.
              */
 
             document.documentElement.style.overflow =
@@ -772,114 +1071,151 @@
             document.body.style.overflow =
                 "hidden";
 
-            document.body.classList.add("playing");
+            document.body.classList.add(
+                "playing"
+            );
+
 
             /*
-             * SHOW GAME LAYERS
+             * Show game layers.
              */
 
-            gameOverlay.style.display = "block";
+            gameOverlay.style.display =
+                "block";
 
-            gameOverlay.classList.add("loading");
+            gameOverlay.classList.add(
+                "loading"
+            );
 
-            gameControls.style.display = "block";
+            gameControls.style.display =
+                "block";
+
 
             /*
-             * ESTABLISH FULLSCREEN LAYOUT
+             * Establish fullscreen layout.
              */
 
-            gameFrame.style.visibility = "hidden";
+            gameFrame.style.visibility =
+                "hidden";
 
-            gameFrame.style.width = "100%";
+            gameFrame.style.width =
+                "100%";
 
-            gameFrame.style.height = "100%";
+            gameFrame.style.height =
+                "100%";
 
             forceLayout();
 
             updateGameViewport();
 
+
             /*
-             * REGISTER LOAD HANDLERS
+             * Register load handlers before
+             * starting navigation.
              */
 
-            gameFrame.onload = () => {
+            gameFrame.onload =
+                () => {
 
-                handleGameLoaded(
-                    thisLoadVersion
+                    handleGameLoaded(
+                        thisLoadVersion
+                    );
+
+                };
+
+            gameFrame.onerror =
+                () => {
+
+                    if (
+                        !gameOpen ||
+                        thisLoadVersion !== gameLoadVersion
+                    ) {
+                        return;
+                    }
+
+                    clearTimeout(
+                        loadTimer
+                    );
+
+                    gameOverlay.classList.remove(
+                        "loading"
+                    );
+
+                    gameFrame.style.visibility =
+                        "visible";
+
+                    console.error(
+                        "Game failed to load:",
+                        currentGame
+                    );
+
+                };
+
+
+            /*
+             * Load game.
+             */
+
+            gameFrame.src =
+                file;
+
+
+            /*
+             * Establish final layout.
+             */
+
+            requestAnimationFrame(
+                () => {
+
+                    if (!gameOpen) {
+                        return;
+                    }
+
+                    forceLayout();
+
+                    updateGameViewport();
+
+                    gameFrame.style.visibility =
+                        "visible";
+
+                }
+            );
+
+
+            /*
+             * Fallback if the load event does
+             * not fire as expected.
+             */
+
+            loadTimer =
+                setTimeout(
+                    () => {
+
+                        if (
+                            gameOpen &&
+                            thisLoadVersion === gameLoadVersion
+                        ) {
+
+                            gameOverlay.classList.remove(
+                                "loading"
+                            );
+
+                            gameFrame.style.visibility =
+                                "visible";
+
+                        }
+
+                    },
+                    10000
                 );
-
-            };
-
-            gameFrame.onerror = () => {
-
-                if (
-                    !gameOpen ||
-                    thisLoadVersion !== gameLoadVersion
-                ) {
-                    return;
-                }
-
-                clearTimeout(loadTimer);
-
-                gameOverlay.classList.remove("loading");
-
-                gameFrame.style.visibility = "visible";
-
-                console.error(
-                    "Game failed to load:",
-                    currentGame
-                );
-
-            };
-
-            /*
-             * LOAD GAME
-             */
-
-            gameFrame.src = file;
-
-            /*
-             * FINAL LAYOUT
-             */
-
-            requestAnimationFrame(() => {
-
-                if (!gameOpen) {
-                    return;
-                }
-
-                forceLayout();
-
-                updateGameViewport();
-
-                gameFrame.style.visibility = "visible";
-
-            });
-
-            /*
-             * LOADING FALLBACK
-             */
-
-            loadTimer = setTimeout(() => {
-
-                if (
-                    gameOpen &&
-                    thisLoadVersion === gameLoadVersion
-                ) {
-
-                    gameOverlay.classList.remove("loading");
-
-                    gameFrame.style.visibility = "visible";
-
-                }
-
-            }, 10000);
 
         }
 
 
         /*
+         * ========================================================
          * CLOSE GAME
+         * ========================================================
          */
 
         function closeGame() {
@@ -894,77 +1230,118 @@
 
             gameLoadVersion++;
 
-            clearTimeout(resizeTimer);
-            clearTimeout(rotationTimer);
-            clearTimeout(loadTimer);
+
+            clearTimeout(
+                resizeTimer
+            );
+
+            clearTimeout(
+                rotationTimer
+            );
+
+            clearTimeout(
+                loadTimer
+            );
+
 
             /*
-             * STOP GAME
+             * Stop the game.
              */
 
             gameFrame.onload = null;
 
             gameFrame.onerror = null;
 
-            gameFrame.src = "about:blank";
+            gameFrame.src =
+                "about:blank";
 
-            gameFrame.style.visibility = "hidden";
+            gameFrame.style.visibility =
+                "hidden";
 
-            /*
-             * HIDE GAME LAYERS
-             */
-
-            gameOverlay.style.display = "none";
-
-            gameOverlay.classList.remove("loading");
-
-            gameControls.style.display = "none";
 
             /*
-             * RESTORE HOME SCREEN
+             * Hide game layers.
              */
 
-            document.body.classList.remove("playing");
+            gameOverlay.style.display =
+                "none";
 
-            document.body.style.overflow = "";
+            gameOverlay.classList.remove(
+                "loading"
+            );
 
-            document.documentElement.style.overflow = "";
+            gameControls.style.display =
+                "none";
+
 
             /*
-             * RESET IFRAME DIMENSIONS
+             * Restore Home Screen.
              */
 
-            gameFrame.style.width = "";
-            gameFrame.style.height = "";
-            gameFrame.style.inset = "";
-            gameFrame.style.visibility = "";
+            document.body.classList.remove(
+                "playing"
+            );
+
+            document.body.style.overflow =
+                "";
+
+            document.documentElement.style.overflow =
+                "";
+
 
             /*
-             * RESET OVERLAY DIMENSIONS
+             * Reset iframe dimensions.
              */
 
-            gameOverlay.style.width = "";
-            gameOverlay.style.height = "";
-            gameOverlay.style.inset = "";
+            gameFrame.style.width =
+                "";
+
+            gameFrame.style.height =
+                "";
+
+            gameFrame.style.inset =
+                "";
+
+            gameFrame.style.visibility =
+                "";
+
 
             /*
-             * RESTORE HOME POSITION
+             * Reset overlay dimensions.
              */
 
-            requestAnimationFrame(() => {
+            gameOverlay.style.width =
+                "";
 
-                window.scrollTo(
-                    0,
-                    homeScrollPosition
-                );
+            gameOverlay.style.height =
+                "";
 
-            });
+            gameOverlay.style.inset =
+                "";
+
+
+            /*
+             * Restore Home Screen position.
+             */
+
+            requestAnimationFrame(
+                () => {
+
+                    window.scrollTo(
+                        0,
+                        homeScrollPosition
+                    );
+
+                }
+            );
 
         }
 
 
         /*
+         * ========================================================
          * EXIT BUTTON
+         * ========================================================
          */
 
         exitButton.addEventListener(
@@ -974,13 +1351,17 @@
 
 
         /*
+         * ========================================================
          * ROTATION EVENTS
+         * ========================================================
          */
 
         window.addEventListener(
             "orientationchange",
             () => {
+
                 resyncAfterRotation();
+
             },
             {
                 passive: true
@@ -989,13 +1370,17 @@
 
 
         /*
+         * ========================================================
          * RESIZE EVENTS
+         * ========================================================
          */
 
         window.addEventListener(
             "resize",
             () => {
+
                 scheduleResize();
+
             },
             {
                 passive: true
@@ -1004,7 +1389,9 @@
 
 
         /*
+         * ========================================================
          * VISUAL VIEWPORT EVENTS
+         * ========================================================
          */
 
         if (window.visualViewport) {
@@ -1012,7 +1399,9 @@
             window.visualViewport.addEventListener(
                 "resize",
                 () => {
+
                     scheduleResize();
+
                 },
                 {
                     passive: true
@@ -1023,7 +1412,9 @@
 
 
         /*
+         * ========================================================
          * PAGE VISIBILITY
+         * ========================================================
          */
 
         document.addEventListener(
@@ -1034,7 +1425,9 @@
                     !document.hidden &&
                     gameOpen
                 ) {
+
                     scheduleResize();
+
                 }
 
             }
@@ -1042,7 +1435,9 @@
 
 
         /*
+         * ========================================================
          * LOAD
+         * ========================================================
          */
 
         loadGames();
@@ -1050,4 +1445,5 @@
     </script>
 
 </body>
+
 </html>
